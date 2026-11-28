@@ -11,10 +11,13 @@ import {
   Boxes,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/site/Logo";
 import { SectionHeading } from "@/components/site/PageHero";
+import { SplitHero } from "@/components/site/SplitHero";
+import { TiltCard } from "@/components/site/TiltCard";
+import { Reveal } from "@/components/site/Reveal";
+import { OrbField, MarqueeRibbon, StatsBand, GoldDivider } from "@/components/site/HomeVisuals";
 import { CtaBand } from "@/components/site/CtaBand";
-import { PartnerGrid } from "@/components/site/PartnerGrid";
+import { PartnerWall } from "@/components/site/PartnerGrid";
 import { ProductCard } from "@/components/site/ProductCard";
 import { categoriesQuery, contentQuery, productsQuery } from "@/lib/data";
 import { useSeo } from "@/lib/seo";
@@ -22,6 +25,7 @@ import { useCachedData } from "@/lib/query";
 import heroImg from "@/assets/hero-distribution.jpg";
 import hhImg from "@/assets/human-health.jpg";
 import agroImg from "@/assets/agrovet.jpg";
+import livestockImg from "@/assets/livestock.jpeg";
 
 const WHY = [
   { icon: Layers, t: "Expertise across Human Health and Agrovet" },
@@ -53,48 +57,18 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-primary-deep">
-        <img
-          src={c.hero_image_url || heroImg}
-          alt="Pharmaceutical supplies stored in a distribution warehouse"
-          width={1600}
-          height={1008}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="container-site relative grid items-center gap-10 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr]">
-          <div>
-            <p className="eyebrow text-sidebar-primary">{c.motto}</p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight text-primary-foreground md:text-6xl">
-              {c.hero_headline}
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-primary-foreground/85">{c.hero_subtext}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link to="/human-health">
-                  Human Health <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link to="/agrovet">
-                  Agrovet <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="hidden justify-center lg:flex">
-            <div className="rounded-2xl bg-background p-6 shadow-2xl">
-              <Logo className="h-56" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <SplitHero headline={c.hero_headline} />
 
-      <section className="container-site py-16 md:py-20">
-        <SectionHeading eyebrow="Who we are" title="Integrated healthcare and Agrovet supply">
-          {c.company_intro}
-        </SectionHeading>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <MarqueeRibbon motto={c.motto} />
+
+      <section className="lux-section container-site relative overflow-hidden py-20 md:py-28">
+        <OrbField />
+        <div className="relative">
+          <SectionHeading eyebrow="Who we are" title="Integrated healthcare and Agrovet supply">
+            {c.company_intro}
+          </SectionHeading>
+        </div>
+        <div className="mt-12 grid gap-7 md:grid-cols-2">
           {[
             {
               to: "/human-health" as const,
@@ -108,60 +82,75 @@ export function HomePage() {
             {
               to: "/agrovet" as const,
               title: "Agrovet",
-              img: c.agrovet_image_url || agroImg,
+              img: c.agrovet_image_url || livestockImg,
               alt: "Cattle, goats, sheep and poultry on a Rwandan farm",
               text: c.agrovet_intro,
               tone: "border-t-agro",
               cta: "Explore Agrovet",
             },
-          ].map((d) => (
-            <Link
-              key={d.to}
-              to={d.to}
-              className={`group overflow-hidden rounded-xl border border-border border-t-4 ${d.tone} bg-card shadow-card`}
-            >
-              <div className="aspect-video overflow-hidden">
-                <img
-                  src={d.img}
-                  alt={d.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-primary-deep">{d.title}</h3>
-                <p className="mt-2 text-muted-foreground">{d.text}</p>
-                <span className="mt-4 inline-flex items-center gap-1 font-semibold text-primary">
-                  {d.cta} <ArrowRight className="size-4" />
-                </span>
-              </div>
-            </Link>
+          ].map((d, i) => (
+            <Reveal key={d.to} delay={i * 120}>
+              <TiltCard>
+                <Link
+                  to={d.to}
+                  className={`group block overflow-hidden rounded-xl border border-border border-t-4 ${d.tone} bg-card shadow-card`}
+                >
+                  <div className="aspect-[1.75/1] overflow-hidden">
+                    <img
+                      src={d.img}
+                      alt={d.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-7 md:p-8">
+                    <h3 className="text-3xl font-semibold text-primary-deep">{d.title}</h3>
+                    <p className="mt-3 leading-7 text-muted-foreground">{d.text}</p>
+                    <span className="mt-5 inline-flex items-center gap-1 font-semibold text-primary transition-transform duration-300 group-hover:translate-x-1">
+                      {d.cta} <ArrowRight className="size-4" />
+                    </span>
+                  </div>
+                </Link>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="bg-muted py-16 md:py-20">
+      <StatsBand />
+
+      <section className="bg-muted/70 py-20 md:py-28">
         <div className="container-site">
-          <SectionHeading eyebrow="Product categories" title="What we supply" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {cats.map((cat) => (
-              <Link
-                key={cat.id}
-                to={`${cat.division === "agrovet" ? "/agrovet" : "/human-health"}?category=${encodeURIComponent(cat.id)}`}
-                className="rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary"
-              >
-                <p
-                  className={`text-xs font-bold uppercase tracking-wide ${cat.division === "agrovet" ? "text-agro" : "text-health"}`}
+          <div>
+            <SectionHeading eyebrow="Product categories" title="What we supply">
+              Browse by division, then filter the full catalogue on the division pages.
+            </SectionHeading>
+          </div>
+          <div className="cat-rail mt-10">
+            <div className="cat-rail__line" aria-hidden="true" />
+            {cats.map((cat, i) => (
+              <Reveal key={cat.id} delay={i * 60}>
+                <Link
+                  to={`${cat.division === "agrovet" ? "/agrovet" : "/human-health"}?category=${encodeURIComponent(cat.id)}`}
+                  className="cat-pill group"
                 >
-                  {cat.division === "agrovet" ? "Agrovet" : "Human Health"}
-                </p>
-                <h3 className="mt-1 font-semibold text-primary-deep">{cat.name}</h3>
-                <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{cat.description}</p>
-              </Link>
+                  <span
+                    className={`cat-pill__node ${cat.division === "agrovet" ? "cat-pill__node--agro" : "cat-pill__node--health"}`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="cat-pill__division">
+                    {cat.division === "agrovet" ? "Agrovet" : "Human Health"}
+                  </span>
+                  <span className="cat-pill__name">{cat.name}</span>
+                  <span className="cat-pill__desc">{cat.description}</span>
+                  <ArrowRight className="cat-pill__arrow" />
+                </Link>
+              </Reveal>
             ))}
           </div>
           {featured.length > 0 && (
-            <div className="mt-12">
+            <div className="mt-14">
               <h3 className="text-xl font-bold text-primary-deep">Featured products</h3>
               <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {featured.map((p) => (
@@ -173,28 +162,46 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="container-site py-16 md:py-20">
-        <SectionHeading eyebrow="Our partners" title="Working with trusted manufacturers" />
-        <div className="mt-8">
-          <PartnerGrid />
+      <GoldDivider>One World · One Health · One Solution</GoldDivider>
+
+      <section className="partners-band py-20 md:py-28">
+        <div className="container-site">
+          <div>
+            <SectionHeading eyebrow="Our partners" title="Working with trusted partners">
+              We work alongside healthcare organizations and established manufacturers to bring
+              quality health and animal health products to Rwanda.
+            </SectionHeading>
+          </div>
+          <PartnerWall />
         </div>
       </section>
 
-      <section className="bg-secondary py-16 md:py-20">
+      <section className="why-band py-20 md:py-28">
         <div className="container-site">
-          <SectionHeading eyebrow="Why F-Solutions" title="Why choose F-Solutions" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY.map(({ icon: I, t }) => (
-              <div key={t} className="flex items-start gap-3 rounded-lg bg-card p-5 shadow-card">
-                <I className="mt-0.5 size-6 shrink-0 text-primary" />
-                <p className="font-medium">{t}</p>
-              </div>
+          <div className="why-band__head">
+            <SectionHeading eyebrow="Why F-Solutions" title="Why choose F-Solutions">
+              One partner across two divisions, built around compliance and reliable supply.
+            </SectionHeading>
+          </div>
+          <div className="why-band__grid">
+            {WHY.map(({ icon: I, t }, i) => (
+              <Reveal key={t} delay={i * 70}>
+                <div className="why-band__item group">
+                  <span className="why-band__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="why-band__icon">
+                    <I />
+                  </span>
+                  <p className="why-band__text">{t}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-2">
+      <section className="container-site grid gap-14 py-20 md:py-28 lg:grid-cols-2">
         <div>
           <SectionHeading
             eyebrow="Quality & compliance"

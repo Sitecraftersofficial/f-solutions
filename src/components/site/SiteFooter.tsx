@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCachedData } from "@/lib/query";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { contentQuery } from "@/lib/data";
 import { Logo } from "./Logo";
 import { NAV } from "./SiteHeader";
@@ -9,25 +9,24 @@ import { currentUserQuery } from "@/lib/auth";
 export function SiteFooter() {
   const { data: c = {} } = useCachedData(contentQuery);
   const { data: user } = useCachedData(currentUserQuery);
+  const wa = c.contact_whatsapp?.replace(/[^\d]/g, "");
   return (
-    <footer className="border-t border-border bg-muted">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-4">
+    <footer className="lux-footer border-t border-white/10">
+      <div className="container-site grid gap-10 py-16 md:grid-cols-4">
         <div className="md:col-span-2">
-          <div className="inline-block rounded-lg bg-background p-3">
+          <div className="inline-block rounded-2xl bg-white p-3">
             <Logo className="h-20" />
           </div>
-          <p className="mt-4 font-display text-lg font-semibold text-primary-deep">
-            F-Solutions Ltd
-          </p>
-          <p className="text-sm font-semibold text-primary">{c.motto}</p>
-          <p className="mt-3 max-w-md text-sm text-muted-foreground">{c.footer_text}</p>
+          <p className="mt-4 font-display text-lg font-semibold text-white">F-Solutions Ltd</p>
+          <p className="text-sm font-semibold text-accent">{c.motto}</p>
+          <p className="mt-3 max-w-md text-sm text-white/70">{c.footer_text}</p>
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-primary-deep">Navigation</h2>
+          <h2 className="text-sm font-semibold text-white">Navigation</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {NAV.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="text-muted-foreground hover:text-primary">
+                <Link to={n.to} className="hover:text-accent">
                   {n.label}
                 </Link>
               </li>
@@ -35,12 +34,14 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-primary-deep">Contact</h2>
-          <ul className="mt-3 space-y-3 text-sm text-muted-foreground">
+          <h2 className="text-sm font-semibold text-white">Contact</h2>
+          <ul className="mt-3 space-y-3 text-sm text-white/70">
             <li className="flex gap-2">
               <MapPin className="size-4 shrink-0 text-primary" />
-              {c.contact_address ? `${c.contact_address}, ` : ""}
-              {c.contact_location}
+              <span>
+                {c.contact_address && <span className="block">{c.contact_address}</span>}
+                <span className="block">{c.contact_location}</span>
+              </span>
             </li>
             <li className="flex gap-2">
               <Mail className="size-4 shrink-0 text-primary" />
@@ -59,13 +60,42 @@ export function SiteFooter() {
                 </a>
               </li>
             )}
+            {wa && (
+              <li className="flex gap-2">
+                <MessageCircle className="size-4 shrink-0 text-primary" />
+                <a
+                  href={`https://wa.me/${wa}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary"
+                >
+                  WhatsApp
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="container-site flex flex-wrap justify-between gap-3 py-5 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} F-Solutions Ltd. All rights reserved.
-          <Link to={user?.isAdmin ? "/admin" : "/auth"} className="hover:text-primary">
+        <div className="container-site grid gap-3 py-5 text-center text-xs text-muted-foreground md:grid-cols-3 md:items-center">
+          <p className="md:text-left">
+            © {new Date().getFullYear()} F-Solutions Ltd. All rights reserved.
+          </p>
+          <p className="text-center">
+            Made in Rwanda by the{" "}
+            <a
+              href="https://www.sitecraftersltd.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline decoration-accent/60 underline-offset-4 transition-colors duration-500"
+            >
+              Sitecrafters Team
+            </a>
+          </p>
+          <Link
+            to={user?.isAdmin ? "/admin" : "/auth"}
+            className="md:text-right hover:text-primary"
+          >
             {user?.isAdmin ? "Admin dashboard" : "Administrator sign in"}
           </Link>
         </div>

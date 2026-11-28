@@ -18,8 +18,8 @@ export const NAV = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="container-site flex h-20 items-center justify-between gap-4">
+    <header className="lux-header sticky top-0 z-40 border-b backdrop-blur-xl">
+      <div className="lux-header__inner container-site flex items-center justify-between gap-4">
         <Link to="/" aria-label="F-Solutions home">
           <Logo className="h-14" />
         </Link>
@@ -30,7 +30,7 @@ export function SiteHeader() {
               to={n.to}
               end={n.to === "/"}
               className={({ isActive }) =>
-                `rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary ${isActive ? "text-primary" : ""}`
+                `rounded-md px-3 py-2 text-[0.8rem] font-semibold tracking-wide text-foreground/75 transition-colors hover:text-primary ${isActive ? "text-primary" : ""}`
               }
             >
               {n.label}
@@ -38,7 +38,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild className="hidden sm:inline-flex">
+          <Button asChild className="hidden rounded-full px-5 shadow-md sm:inline-flex">
             <Link to="/contact">Send an Enquiry</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>

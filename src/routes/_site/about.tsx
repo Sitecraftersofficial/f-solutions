@@ -1,6 +1,9 @@
 import { Eye, Target, CheckCircle2 } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
+import { Prism3D, ValueCard, Parallax, WaveDivider } from "@/components/site/Story3D";
+import { Reveal } from "@/components/site/Reveal";
+import { TeamSection } from "@/components/site/TeamSection";
 import { contentQuery } from "@/lib/data";
 import { useSeo } from "@/lib/seo";
 import { useCachedData } from "@/lib/query";
@@ -28,45 +31,66 @@ export function AboutPage() {
     .filter(Boolean);
   return (
     <>
-      <PageHero eyebrow="About F-Solutions" title="Who we are" image={heroImg}>
+      <PageHero variant="about" eyebrow="About F-Solutions" title="Who we are" image={heroImg}>
         {c.motto}
       </PageHero>
-      <section className="container-site py-14">
-        <p className="max-w-3xl text-lg leading-relaxed text-foreground/85">{c.about_who}</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-lg bg-secondary p-8">
-            <Eye className="size-8 text-primary" />
-            <h2 className="mt-3 text-2xl font-bold text-primary-deep">Our Vision</h2>
-            <p className="mt-2 text-foreground/80">{c.vision}</p>
+      <WaveDivider />
+
+      <section className="container-site py-14 md:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="max-w-3xl text-lg leading-relaxed text-foreground/85">{c.about_who}</p>
           </div>
-          <div className="rounded-lg bg-primary-deep p-8 text-primary-foreground">
-            <Target className="size-8 text-sidebar-primary" />
-            <h2 className="mt-3 text-2xl font-bold">Our Mission</h2>
-            <p className="mt-2 text-primary-foreground/85">{c.mission}</p>
-          </div>
+          <Reveal>
+            <Prism3D />
+          </Reveal>
+        </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <Reveal delay={80}>
+            <div className="group relative overflow-hidden rounded-2xl bg-secondary p-8 shadow-card transition-transform duration-300 hover:-translate-y-1">
+              <span className="absolute -right-8 -top-8 size-32 rounded-full bg-health/10 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+              <Eye className="relative size-9 text-health" />
+              <h2 className="relative mt-4 font-display text-2xl font-bold text-primary-deep">
+                Our Vision
+              </h2>
+              <p className="relative mt-2 text-foreground/80">{c.vision}</p>
+            </div>
+          </Reveal>
+          <Reveal delay={180}>
+            <div className="group relative overflow-hidden rounded-2xl bg-primary-deep p-8 text-primary-foreground shadow-card transition-transform duration-300 hover:-translate-y-1">
+              <span className="absolute -right-8 -top-8 size-32 rounded-full bg-agro/20 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+              <Target className="relative size-9 text-sidebar-primary" />
+              <h2 className="relative mt-4 font-display text-2xl font-bold">Our Mission</h2>
+              <p className="relative mt-2 text-primary-foreground/85">{c.mission}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
-      <section className="bg-muted py-14">
+
+      <section className="relative overflow-hidden bg-muted py-16 md:py-24">
+        <WaveDivider tone="rgba(38,88,60,0.07)" />
         <div className="container-site">
           <SectionHeading eyebrow="What guides us" title="Our core values" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
-              <div key={v} className="rounded-lg bg-card p-5 shadow-card">
-                <span className="font-display text-sm font-bold text-primary">0{i + 1}</span>
-                <p className="mt-1 font-semibold text-primary-deep">{v}</p>
-              </div>
+              <ValueCard key={v} index={i} title={v} delay={i * 90} />
             ))}
           </div>
         </div>
       </section>
-      <section className="container-site py-14">
-        <SectionHeading title="Why choose F-Solutions?" />
-        <ul className="mt-6 grid gap-3 md:grid-cols-2">
-          {WHY.map((w) => (
-            <li key={w} className="flex gap-2">
-              <CheckCircle2 className="size-5 shrink-0 text-primary" />
-              {w}
-            </li>
+
+      <section className="container-site py-16 md:py-24">
+        <Parallax strength={18}>
+          <SectionHeading title="Why choose F-Solutions?" />
+        </Parallax>
+        <ul className="mt-8 grid gap-3 md:grid-cols-2">
+          {WHY.map((w, i) => (
+            <Reveal key={w} delay={i * 60}>
+              <li className="lux-card flex gap-2 rounded-xl p-4">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" />
+                <span>{w}</span>
+              </li>
+            </Reveal>
           ))}
         </ul>
         <p className="mt-8 max-w-3xl text-muted-foreground">
@@ -74,6 +98,7 @@ export function AboutPage() {
           to grow across East Africa.
         </p>
       </section>
+      <TeamSection />
       <CtaBand />
     </>
   );

@@ -497,9 +497,12 @@ Create a professional Contact Us page.
 
 Use the following confirmed contact details:
 
-**Company:** F-Solutions Ltd  
-**Location:** Kigali, Rwanda  
-**Official email:** info@fsolutions.rw
+- **Company:** F-Solutions Ltd
+- **Location:** Kigali, Rwanda
+- **Official email:** info@fsolutions.rw
+- **Address:** 37 KG 11 Ave, Near Marine Super Market, Kimironko, Kigali, Rwanda
+- **Phone and WhatsApp:** +250 727 553 317
+- **Opening hours:** Mon–Fri, 9am–5pm
 
 Include:
 
@@ -508,8 +511,6 @@ Include:
 - Human Health enquiry option.
 - Agrovet enquiry option.
 - A professional contact call to action.
-
-Phone number, WhatsApp number, full physical address, and other contact details will be supplied separately.
 
 Do not invent these details.
 

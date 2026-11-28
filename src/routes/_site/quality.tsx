@@ -1,6 +1,8 @@
 import { FileText, ShieldCheck } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
+import { Reveal } from "@/components/site/Reveal";
+import { WaveDivider, Prism3D } from "@/components/site/Story3D";
 import { complianceDocsQuery, contentQuery } from "@/lib/data";
 import { useSeo } from "@/lib/seo";
 import { useCachedData } from "@/lib/query";
@@ -49,42 +51,57 @@ export function QualityPage() {
   const { data: docs = [] } = useCachedData(complianceDocsQuery);
   return (
     <>
-      <PageHero eyebrow="Our commitment" title="Quality & Compliance">
+      <PageHero variant="quality" eyebrow="Our commitment" title="Quality & Compliance">
         {c.quality_intro}
       </PageHero>
-      <section className="container-site py-14">
+      <WaveDivider />
+
+      <section className="container-site py-16 md:py-24">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((p) => (
-            <div key={p.t} className="rounded-lg border border-border bg-card p-5 shadow-card">
-              <ShieldCheck className="size-6 text-primary" />
-              <h2 className="mt-3 font-semibold text-primary-deep">{p.t}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
-            </div>
+          {PILLARS.map((p, i) => (
+            <Reveal key={p.t} delay={i * 70}>
+              <div className="lux-card group relative h-full overflow-hidden rounded-xl p-6">
+                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-health via-accent to-agro transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 transition-transform duration-500 group-hover:rotate-[360deg]">
+                  <ShieldCheck className="size-6 text-primary" />
+                </span>
+                <h2 className="mt-4 font-semibold text-primary-deep">{p.t}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
+        <div className="mt-16 hidden justify-center lg:flex">
+          <Prism3D />
+        </div>
       </section>
+
       {docs.length > 0 && (
-        <section className="bg-muted py-14">
+        <section className="bg-muted py-16 md:py-24">
           <div className="container-site">
             <SectionHeading title="Certificates & documents" />
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              {docs.map((d) => (
-                <li key={d.id}>
-                  <a
-                    href={d.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex gap-3 rounded-lg bg-card p-4 shadow-card hover:text-primary"
-                  >
-                    <FileText className="size-5 shrink-0 text-primary" />
-                    <span>
-                      <span className="font-semibold">{d.title}</span>
-                      {d.description && (
-                        <span className="block text-sm text-muted-foreground">{d.description}</span>
-                      )}
-                    </span>
-                  </a>
-                </li>
+            <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              {docs.map((d, i) => (
+                <Reveal key={d.id} delay={i * 60}>
+                  <li>
+                    <a
+                      href={d.file_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lux-card flex gap-3 rounded-xl p-5 hover:text-primary"
+                    >
+                      <FileText className="mt-0.5 size-5 shrink-0 text-primary" />
+                      <span>
+                        <span className="font-semibold">{d.title}</span>
+                        {d.description && (
+                          <span className="block text-sm text-muted-foreground">
+                            {d.description}
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                </Reveal>
               ))}
             </ul>
           </div>

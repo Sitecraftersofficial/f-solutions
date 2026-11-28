@@ -7,6 +7,7 @@ export type Product = Database["public"]["Tables"]["products"]["Row"];
 export type Category = Database["public"]["Tables"]["categories"]["Row"];
 export type AnimalType = Database["public"]["Tables"]["animal_types"]["Row"];
 export type Partner = Database["public"]["Tables"]["partners"]["Row"];
+export type SitePartner = Pick<Partner, "id" | "name" | "description" | "logo_url" | "website">;
 export type Enquiry = Database["public"]["Tables"]["enquiries"]["Row"];
 export type ProductWithRefs = Product & {
   categories: Pick<Category, "id" | "name" | "slug"> | null;
@@ -27,6 +28,10 @@ export const CONTENT_DEFAULTS: Record<string, string> = {
   motto: "One World. One Health. One Solution.",
   contact_email: "info@fsolutions.rw",
   contact_location: "Kigali, Rwanda",
+  contact_phone: "+250 727 553 317",
+  contact_whatsapp: "+250 727 553 317",
+  contact_address: "37 KG 11 Ave, Near Marine Super Market, Kimironko",
+  contact_hours: "Mon–Fri, 9am–5pm",
 };
 
 export const contentQuery: CachedQuery<Record<string, string>> = {
@@ -99,7 +104,17 @@ export const productBySlugQuery = (slug: string) =>
     },
   }) satisfies CachedQuery<ProductWithRefs | null>;
 
-export const partnersQuery: CachedQuery<Partner[]> = {
+const RDA_PARTNER_NAME = "Rwanda Diabetic Association";
+
+const RDA_PARTNER: SitePartner = {
+  id: "local-rwanda-diabetic-association",
+  name: RDA_PARTNER_NAME,
+  description: "Promoting diabetes care and supporting people living with diabetes in Rwanda.",
+  logo_url: null,
+  website: null,
+};
+
+export const partnersQuery: CachedQuery<SitePartner[]> = {
   key: "partners:public",
   queryFn: async (signal) => {
     const { data, error } = await supabase
@@ -109,6 +124,10 @@ export const partnersQuery: CachedQuery<Partner[]> = {
       .order("sort_order")
       .abortSignal(signal);
     if (error) throw error;
+    const rdaIndex = data.findIndex(
+      (partner) => partner.name.trim().toLowerCase() === RDA_PARTNER_NAME.toLowerCase(),
+    );
+    if (rdaIndex === -1) return [...data, RDA_PARTNER];
     return data;
   },
 };

@@ -13,7 +13,7 @@ export function CtaBand() {
             Talk to our team about supply, bulk orders or partnerships.
           </p>
         </div>
-        <Button asChild size="lg" variant="secondary">
+        <Button asChild size="lg" variant="secondary" className="rounded-full px-7">
           <Link to="/contact">Contact Us</Link>
         </Button>
       </div>

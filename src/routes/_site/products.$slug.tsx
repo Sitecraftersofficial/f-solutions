@@ -36,12 +36,12 @@ export function ProductPage() {
         Back to {DIVISION_LABEL[p.division]}
       </Link>
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
-        <div className="flex aspect-square items-center justify-center rounded-xl border border-border bg-muted">
+        <div className="lux-card flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted [perspective:1000px]">
           {p.image_url ? (
             <img
               src={resolveProductImageUrl(p.image_url)}
               alt={p.name}
-              className="h-full w-full object-contain p-8"
+              className="h-full w-full object-contain p-8 transition-transform duration-500 hover:scale-105 hover:rotate-1 [transform-style:preserve-3d]"
             />
           ) : (
             <Package className="size-20 text-muted-foreground/40" />
@@ -102,7 +102,7 @@ export function ProductPage() {
       </div>
       <section
         id="enquire"
-        className="mt-14 rounded-xl border border-border bg-card p-6 shadow-card md:p-8"
+        className="lux-card mt-14 rounded-xl border border-border bg-card p-6 md:p-8"
       >
         <h2 className="mb-6 text-2xl font-bold text-primary-deep">Enquire about this product</h2>
         <EnquiryForm
