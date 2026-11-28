@@ -8,7 +8,7 @@ import { WaveDivider } from "@/components/site/Story3D";
 import { animalsQuery, contentQuery } from "@/lib/data";
 import { useSeo } from "@/lib/seo";
 import { useCachedData } from "@/lib/query";
-import agroImg from "@/assets/agrovet.jpg";
+import livestockImg from "@/assets/livestock.jpeg";
 
 const AREAS = [
   {
@@ -66,7 +66,7 @@ export function AgrovetPage() {
         variant="agro"
         eyebrow="Division"
         title="Agrovet"
-        image={c.agrovet_image_url || agroImg}
+        image={livestockImg}
       >
         {c.agrovet_intro}
       </PageHero>
