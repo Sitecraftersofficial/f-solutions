@@ -26,6 +26,10 @@ export const CONTENT_DEFAULTS: Record<string, string> = {
   hero_subtext:
     "Delivering high-quality pharmaceuticals, medical devices, and veterinary products through compliant, efficient, and trusted distribution systems.",
   motto: "One World. One Health. One Solution.",
+  company_intro:
+    "F-Solutions Ltd is a Rwanda-based company specializing in the importation, and distribution of pharmaceutical equipments and agroveterinary products. We aim to improve access to quality human and agrovet health care products.",
+  human_health_hero_intro:
+    "Pharmaceuticals, Sexual and Reproductive Health Products, Medical Devices, Diagnostics and Healthcare Supplies for Hospitals, Pharmacies, Clinics, Laboratories and Governmental or Non-Governmental Healthcare Institutions across Rwanda",
   contact_email: "info@fsolutions.rw",
   contact_location: "Kigali, Rwanda",
   contact_phone: "+250 727 553 317",
@@ -111,7 +115,7 @@ const RDA_PARTNER: SitePartner = {
   name: RDA_PARTNER_NAME,
   description: "Promoting diabetes care and supporting people living with diabetes in Rwanda.",
   logo_url: null,
-  website: null,
+  website: "https://rwandadiabetes.rw/",
 };
 
 export const partnersQuery: CachedQuery<SitePartner[]> = {

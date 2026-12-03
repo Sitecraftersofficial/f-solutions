@@ -67,8 +67,8 @@
   --color-health-soft: var(--health-soft);
   --color-agro: var(--agro);
   --color-agro-soft: var(--agro-soft);
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "DM Sans", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --shadow-card: var(--shadow-card);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -281,7 +281,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: oklch(0.85 0.08 82);
+  color: oklch(0.8 0.16 65);
   opacity: 0;
 }
 .split-hero__grid.is-visible .split-hero__eyebrow {
@@ -312,7 +312,7 @@
   width: 3.5rem;
   height: 2px;
   margin-top: 1.1rem;
-  background: oklch(0.75 0.1 80);
+  background: linear-gradient(90deg, oklch(0.35 0.11 262), oklch(0.55 0.18 133), oklch(0.75 0.16 65));
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -413,11 +413,11 @@
   display: inline-block;
   max-width: min(38rem, 90vw);
   padding: 0.65rem 1.35rem;
-  border: 1px solid oklch(0.98 0.01 88 / 0.35);
+  border: 1px solid oklch(0.75 0.16 65 / 0.6);
   border-radius: 999px;
-  background: oklch(0.14 0.04 157 / 0.72);
+  background: linear-gradient(90deg, oklch(0.28 0.1 262 / 0.85), oklch(0.33 0.12 133 / 0.8), oklch(0.28 0.1 262 / 0.85));
   backdrop-filter: blur(14px);
-  color: oklch(0.97 0.012 88);
+  color: oklch(0.97 0.01 100);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -901,9 +901,9 @@ main > section.bg-primary-deep:last-child > div {
   padding: 0.85rem 0;
 }
 .marquee-band__row {
-  background: linear-gradient(90deg, oklch(0.32 0.07 158), oklch(0.45 0.11 155), oklch(0.32 0.07 158));
-  color: oklch(0.95 0.07 82);
-  border-block: 1px solid oklch(0.8 0.11 82 / 0.4);
+  background: linear-gradient(90deg, oklch(0.28 0.1 262) 0%, oklch(0.38 0.14 133) 22%, oklch(0.5 0.17 133) 40%, oklch(0.6 0.16 65) 50%, oklch(0.38 0.14 133) 60%, oklch(0.28 0.1 262) 100%);
+  color: oklch(0.97 0.01 100);
+  border-block: 1px solid oklch(0.75 0.16 65 / 0.7);
 }
 .marquee-band__track {
   display: flex;
@@ -931,13 +931,24 @@ main > section.bg-primary-deep:last-child > div {
 @keyframes marquee-scroll {
   to { transform: translateX(-50%); }
 }
-
 /* ===== Home: 3D flip stat cards ===== */
 .stats-band {
+  position: relative;
+  isolation: isolate;
   padding: 5.5rem 0;
   background:
     radial-gradient(ellipse at 20% 20%, oklch(0.95 0.03 82 / 0.5), transparent 60%),
     radial-gradient(ellipse at 80% 80%, oklch(0.95 0.03 150 / 0.4), transparent 60%);
+}
+.stats-band::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/logo.jpeg") center / min(90vw, 32rem) auto no-repeat;
+  content: "";
+  opacity: 0.18;
+  pointer-events: none;
+  mix-blend-mode: multiply;
 }
 .stat-flip {
   height: 11rem;
@@ -1014,7 +1025,7 @@ main > section.bg-primary-deep:last-child > div {
 .gold-divider__line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, oklch(0.75 0.1 82), transparent);
+  background: linear-gradient(90deg, transparent, oklch(0.55 0.18 133) 45%, oklch(0.35 0.11 262) 55%, transparent);
   position: relative;
 }
 .gold-divider__line::after {
@@ -1024,7 +1035,7 @@ main > section.bg-primary-deep:last-child > div {
   left: 0;
   right: 0;
   height: 5px;
-  background: linear-gradient(90deg, transparent, oklch(0.85 0.12 82 / 0.6), transparent);
+  background: linear-gradient(90deg, transparent, oklch(0.75 0.16 65 / 0.65) 40%, oklch(0.6 0.17 133 / 0.6) 60%, transparent);
   filter: blur(3px);
   animation: divider-shimmer 3.5s ease-in-out infinite;
 }
@@ -1033,13 +1044,32 @@ main > section.bg-primary-deep:last-child > div {
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  background: linear-gradient(90deg, oklch(0.55 0.13 15), oklch(0.75 0.1 82), oklch(0.55 0.13 150));
+  background: linear-gradient(90deg, oklch(0.35 0.11 262), oklch(0.75 0.16 65), oklch(0.55 0.18 133));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   transform: translateX(var(--shift, 0px));
   transition: transform 0.2s linear;
   white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .gold-divider {
+    gap: 0.65rem;
+    padding: 2rem 0.75rem;
+  }
+  .gold-divider__line {
+    min-width: 1rem;
+  }
+  .gold-divider__text {
+    max-width: 75%;
+    font-size: clamp(0.66rem, 3vw, 0.76rem);
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-align: center;
+    transform: none !important;
+    transition: none;
+    white-space: normal;
+  }
 }
 @keyframes divider-shimmer {
   0%, 100% { opacity: 0.3; transform: translateX(-30%); }

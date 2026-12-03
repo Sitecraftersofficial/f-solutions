@@ -6,7 +6,6 @@ import {
   Handshake,
   Layers,
   Users,
-  Sprout,
   FileCheck2,
   Boxes,
 } from "lucide-react";
@@ -59,7 +58,9 @@ export function HomePage() {
     <>
       <SplitHero headline={c.hero_headline} />
 
+      <div className="h-8 md:h-12" />
       <MarqueeRibbon motto={c.motto} />
+      <div className="h-8 md:h-12" />
 
       <section className="lux-section container-site relative overflow-hidden py-20 md:py-28">
         <OrbField />
@@ -241,8 +242,8 @@ export function HomePage() {
             ))}
           </ol>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-            <Sprout className="size-4 text-primary" />
-            Customer-focused supply solutions for healthcare and agriculture.
+            <Truck className="size-4 text-primary" />
+            Customer-focused supply solutions for human and animal health.
           </p>
         </div>
       </section>

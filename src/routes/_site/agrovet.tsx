@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { CheckCircle2, Syringe, ShieldPlus, Wheat, Stethoscope } from "lucide-react";
+import { CheckCircle2, ShieldPlus, Wheat, Stethoscope } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { Catalogue } from "@/components/site/Catalogue";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -14,12 +14,7 @@ const AREAS = [
   {
     icon: Stethoscope,
     t: "Veterinary Medicines",
-    d: "Veterinary medicines, animal health treatments and other veterinary pharmaceutical products.",
-  },
-  {
-    icon: Syringe,
-    t: "Vaccines & Disease Prevention",
-    d: "Veterinary vaccines and farm animal disease prevention and protection products.",
+    d: "Treatment and prevention products.",
   },
   {
     icon: Wheat,
@@ -62,12 +57,7 @@ export function AgrovetPage() {
   const navigate = useNavigate();
   return (
     <>
-      <PageHero
-        variant="agro"
-        eyebrow="Division"
-        title="Agrovet"
-        image={livestockImg}
-      >
+      <PageHero variant="agro" eyebrow="Division" title="Agrovet" image={livestockImg}>
         {c.agrovet_intro}
       </PageHero>
       <WaveDivider tone="rgba(38,88,60,0.09)" />
@@ -91,7 +81,7 @@ export function AgrovetPage() {
             </button>
           ))}
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {AREAS.map(({ icon: I, t, d }, idx) => (
             <Reveal key={t} delay={idx * 90}>
               <div className="lux-card group relative h-full overflow-hidden rounded-xl border-t-4 border-t-agro bg-card p-7">

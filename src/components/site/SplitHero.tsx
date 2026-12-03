@@ -115,7 +115,6 @@ export function SplitHero({ headline }: { headline?: string }) {
                 </span>
               </h1>
               <span className="split-hero__rule" />
-              <p className="split-hero__tagline">{p.tagline}</p>
               <span className="split-hero__cta">
                 Explore {p.label}{" "}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

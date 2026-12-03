@@ -38,12 +38,13 @@ export function MarqueeRibbon({ motto }: { motto?: string }) {
 }
 
 /* 3D flip stat cards with animated count-up on scroll */
-type Stat = { value: number; suffix?: string; label: string; tone: "health" | "agro" };
+type Stat = { label: string; tone: "health" | "agro" } & (
+  { value: number; suffix?: string } | { display: string }
+);
 const STATS: Stat[] = [
-  { value: 2, label: "Integrated divisions", tone: "health" },
+  { value: 3, label: "Integrated divisions", tone: "health" },
   { value: 100, suffix: "%", label: "Regulatory compliance focus", tone: "agro" },
-  { value: 24, suffix: "/7", label: "Supply chain dedication", tone: "health" },
-  { value: 1, label: "Partner for life & land", tone: "agro" },
+  { display: "Reliable", label: "Supply chain dedication", tone: "health" },
 ];
 
 function CountUp({ value, suffix }: { value: number; suffix?: string }) {
@@ -98,7 +99,7 @@ export function StatsBand() {
   return (
     <section className="stats-band">
       <div className="container-site">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" style={{ perspective: "1200px" }}>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ perspective: "1200px" }}>
           {STATS.map((s) => (
             <div key={s.label} className="stat-flip">
               <div className="stat-flip__inner">
@@ -106,7 +107,7 @@ export function StatsBand() {
                   className={`stat-flip__face stat-flip__face--front stat-flip__face--${s.tone}`}
                 >
                   <p className="stat-flip__num">
-                    <CountUp value={s.value} suffix={s.suffix} />
+                    {"value" in s ? <CountUp value={s.value} suffix={s.suffix} /> : s.display}
                   </p>
                   <p className="stat-flip__label">{s.label}</p>
                 </div>
@@ -130,14 +131,25 @@ export function GoldDivider({ children }: { children?: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
     const onScroll = () => {
+      if (mobileViewport.matches) {
+        el.style.setProperty("--shift", "0px");
+        return;
+      }
       const r = el.getBoundingClientRect();
       const p = 1 - (r.top + r.height / 2) / window.innerHeight;
       el.style.setProperty("--shift", `${Math.max(-40, Math.min(40, p * 60))}px`);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    mobileViewport.addEventListener("change", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      mobileViewport.removeEventListener("change", onScroll);
+    };
   }, []);
   return (
     <div ref={ref} className="gold-divider" aria-hidden={children ? undefined : true}>

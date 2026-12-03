@@ -21,7 +21,7 @@ export function SiteHeader() {
     <header className="lux-header sticky top-0 z-40 border-b backdrop-blur-xl">
       <div className="lux-header__inner container-site flex items-center justify-between gap-4">
         <Link to="/" aria-label="F-Solutions home">
-          <Logo className="h-14" />
+          <Logo className="h-14" variant="header" />
         </Link>
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -49,7 +49,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-80">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <Logo className="mb-6 h-16" />
+              <Logo className="mb-6 h-16" variant="header" />
               <nav className="flex flex-col gap-1" aria-label="Mobile">
                 {NAV.map((n) => (
                   <NavLink

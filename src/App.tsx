@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { BrowserRouter, useNavigate, useRoutes } from "react-router-dom";
+import { useEffect, useLayoutEffect } from "react";
+import { BrowserRouter, useLocation, useNavigate, useRoutes } from "react-router-dom";
 import { SWRConfig, useSWRConfig } from "swr";
 import { Toaster } from "@/components/ui/sonner";
 import { appRoutes } from "@/app-routes";
@@ -33,6 +33,23 @@ function AuthListener() {
   return null;
 }
 
+function RouteScrollReset() {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function AppRoutes() {
   return useRoutes(appRoutes);
 }
@@ -42,6 +59,7 @@ export function App() {
     <SWRConfig value={{ provider: () => new Map() }}>
       <BrowserRouter>
         <AuthListener />
+        <RouteScrollReset />
         <AppRoutes />
         <Toaster richColors position="top-right" />
       </BrowserRouter>

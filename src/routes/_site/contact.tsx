@@ -87,8 +87,8 @@ export function ContactPage() {
           <Reveal delay={120}>
             <div className="lux-card rounded-xl border p-6 text-sm text-muted-foreground">
               <p>
-                <strong className="text-health">Human Health:</strong> pharmaceuticals, reproductive
-                health, medical devices and diagnostics.
+                <strong className="text-health">Human Health:</strong> pharmaceuticals, sexual and
+                reproductive health, medical devices and diagnostics.
               </p>
               <p className="mt-2">
                 <strong className="text-agro">Agrovet:</strong> veterinary medicines, vaccines,

@@ -5,7 +5,7 @@ import { Catalogue } from "@/components/site/Catalogue";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Reveal } from "@/components/site/Reveal";
 import { WaveDivider } from "@/components/site/Story3D";
-import { contentQuery } from "@/lib/data";
+import { CONTENT_DEFAULTS, contentQuery } from "@/lib/data";
 import { useSeo } from "@/lib/seo";
 import { useCachedData } from "@/lib/query";
 import hhImg from "@/assets/human-health.jpg";
@@ -17,18 +17,17 @@ const AREAS = [
     items: [
       "Prescription medicines",
       "Over-the-counter medicines",
-      "Other pharmaceutical products",
-      "Pharmaceutical supply and distribution",
+      "Other pharmaceutical products with reliable supply",
     ],
   },
   {
     icon: HeartHandshake,
-    t: "Reproductive Health",
+    t: "Sexual and Reproductive Health",
     items: [
       "Male condoms",
       "Lubricants",
       "Contraceptives",
-      "Other reproductive health products and commodities",
+      "Other sexual and reproductive health products and commodities",
     ],
   },
   {
@@ -37,17 +36,16 @@ const AREAS = [
     items: [
       "Blood glucose monitoring devices",
       "HbA1c, CRP and ACR testing systems",
-      "Laboratory and in-vitro diagnostic (IVD) products",
+      "Other laboratory devices",
+      "Cutto and Uric acid monitoring devices",
       "Diagnostic strips, accessories and consumables",
     ],
   },
 ];
 const SERVICES = [
-  "Pharmaceutical importation and distribution",
+  "Pharmaceuticals and Sexual/Reproductive health products supply",
   "Product promotion and professional education",
   "Medical device and diagnostic equipment distribution",
-  "Product sourcing and supply chain support",
-  "Healthcare product availability and supply solutions",
 ];
 const CUSTOMERS = [
   "Hospitals",
@@ -60,11 +58,9 @@ const CUSTOMERS = [
 ];
 
 export function HumanHealthPage() {
-  useSeo(
-    "Human Health Division",
-    "Pharmaceuticals, reproductive health products, medical devices and diagnostics for hospitals, pharmacies, clinics and laboratories in Rwanda.",
-  );
   const { data: c = {} } = useCachedData(contentQuery);
+  const heroIntro = c.human_health_hero_intro || CONTENT_DEFAULTS.human_health_hero_intro;
+  useSeo("Human Health Division", heroIntro);
   const [searchParams] = useSearchParams();
   const category = searchParams.get("category") ?? undefined;
   return (
@@ -75,7 +71,7 @@ export function HumanHealthPage() {
         title="Human Health"
         image={c.human_health_image_url || hhImg}
       >
-        {c.human_health_intro}
+        {heroIntro}
       </PageHero>
       <WaveDivider tone="rgba(37,90,150,0.08)" />
       <section className="container-site py-20 md:py-28">

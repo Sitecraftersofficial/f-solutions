@@ -67,6 +67,16 @@ export function PartnerWall() {
             </div>
             {p.logo_url && <h3 className="partner-wall__name">{p.name}</h3>}
             <p className="partner-wall__desc">{p.description}</p>
+            {p.website && (
+              <a
+                href={p.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 w-fit text-sm font-semibold text-white/90 underline-offset-4 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Visit website
+              </a>
+            )}
           </div>
         </Reveal>
       ))}

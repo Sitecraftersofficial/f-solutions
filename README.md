@@ -122,7 +122,7 @@ The two business divisions must be visually distinct while remaining part of the
 
 Create a dedicated Human Health section with its own navigation or clearly organized internal navigation.
 
-This division focuses on pharmaceutical products, reproductive health, medical devices, diagnostics, and healthcare supplies.
+This division focuses on pharmaceutical products, sexual and reproductive health, medical devices, diagnostics, and healthcare supplies.
 
 Do not present this division as simply a medicine shop.
 
@@ -137,13 +137,13 @@ Organize the Human Health catalogue into relevant categories, including:
 - Other pharmaceutical products.
 - Pharmaceutical supply and distribution.
 
-**B. Reproductive Health**
+**B. Sexual and Reproductive Health**
 
 - Male condoms.
 - Lubricants.
 - Contraceptives.
-- Other reproductive health products and commodities.
-- Relevant male and female reproductive health and protection products.
+- Other sexual and reproductive health products and commodities.
+- Relevant male and female sexual and reproductive health and protection products.
 
 **C. Medical Devices and Diagnostics**
 
@@ -152,7 +152,8 @@ Organize the Human Health catalogue into relevant categories, including:
 - CRP testing systems.
 - ACR testing systems.
 - Laboratory diagnostic devices.
-- In-vitro diagnostic (IVD) products.
+- Other laboratory devices.
+- Cutto and Uric acid monitoring devices.
 - Diagnostic strips and accessories.
 - Other medical and healthcare consumables.
 
@@ -418,9 +419,9 @@ Create a dedicated Our Partners section.
 
 The company document identifies the following partners:
 
-### DKT International
+### DKT East Africa
 
-Associated with reproductive health products and commodities.
+Associated with sexual and reproductive health products and commodities.
 
 ### ACON Laboratories
 
@@ -842,7 +843,7 @@ Do not claim a feature is complete if it is only a visual mockup.
 
 The final result should be a complete, professional corporate website for **F-Solutions Ltd**, presenting the company as a trusted supplier and distribution partner across two connected business divisions:
 
-**Human Health:** Pharmaceuticals, reproductive health products, medical devices, diagnostics, and healthcare supplies.
+**Human Health:** Pharmaceuticals, sexual and reproductive health products, medical devices, diagnostics, and healthcare supplies.
 
 **Agrovet:** Veterinary medicines, vaccines, animal health products, animal nutrition, poultry, cattle, goats, sheep, and other farm livestock solutions.
 

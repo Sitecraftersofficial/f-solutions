@@ -13,8 +13,7 @@ export function PartnersPage() {
   return (
     <>
       <PageHero variant="partners" eyebrow="Partnerships" title="Our Partners">
-        We work with healthcare organizations and manufacturers to support access to quality care in
-        Rwanda.
+        We work with human and animal product manufactures and supplier service providers.
       </PageHero>
       <WaveDivider />
       <section className="container-site py-14 md:py-20">

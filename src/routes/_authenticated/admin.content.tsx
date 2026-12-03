@@ -17,7 +17,13 @@ const groups = [
   { title: "About Us", keys: ["about_who", "vision", "mission", "core_values"] },
   {
     title: "Business divisions",
-    keys: ["human_health_intro", "human_health_image_url", "agrovet_intro", "agrovet_image_url"],
+    keys: [
+      "human_health_intro",
+      "human_health_hero_intro",
+      "human_health_image_url",
+      "agrovet_intro",
+      "agrovet_image_url",
+    ],
   },
   { title: "Quality & Compliance", keys: ["quality_intro"] },
   {
@@ -43,6 +49,7 @@ const labels: Record<string, string> = {
   mission: "Mission",
   core_values: "Core values",
   human_health_intro: "Human Health introduction",
+  human_health_hero_intro: "Human Health page hero introduction",
   agrovet_intro: "Agrovet introduction",
   quality_intro: "Quality introduction",
   contact_email: "Email address",
