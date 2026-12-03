@@ -60,7 +60,7 @@ const CUSTOMERS = [
 export function HumanHealthPage() {
   const { data: c = {} } = useCachedData(contentQuery);
   const heroIntro = c.human_health_hero_intro || CONTENT_DEFAULTS.human_health_hero_intro;
-  useSeo("Human Health Division", heroIntro);
+  useSeo("Human Health Division", heroIntro ?? "");
   const [searchParams] = useSearchParams();
   const category = searchParams.get("category") ?? undefined;
   return (

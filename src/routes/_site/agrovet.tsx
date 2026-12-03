@@ -1,11 +1,11 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { CheckCircle2, ShieldPlus, Wheat, Stethoscope } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { CheckCircle2, Syringe, Wheat, Stethoscope } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/PageHero";
 import { Catalogue } from "@/components/site/Catalogue";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Reveal } from "@/components/site/Reveal";
 import { WaveDivider } from "@/components/site/Story3D";
-import { animalsQuery, contentQuery } from "@/lib/data";
+import { CONTENT_DEFAULTS, contentQuery } from "@/lib/data";
 import { useSeo } from "@/lib/seo";
 import { useCachedData } from "@/lib/query";
 import livestockImg from "@/assets/livestock.jpeg";
@@ -14,25 +14,24 @@ const AREAS = [
   {
     icon: Stethoscope,
     t: "Veterinary Medicines",
-    d: "Treatment and prevention products.",
+    d: "Veterinary Medicines and other Veterinary Pharmacuetical Products",
+  },
+  {
+    icon: Syringe,
+    t: "Preventives",
+    d: "Vaccines and other prevention products",
   },
   {
     icon: Wheat,
     t: "Animal Nutrition",
-    d: "Animal feed, nutritional supplements, feed-related products and livestock nutrition solutions.",
-  },
-  {
-    icon: ShieldPlus,
-    t: "Farm Health Products",
-    d: "Poultry and livestock health support products and other Agrovet supplies.",
+    d: "Animal feed and Feed-related products.",
   },
 ];
 const SERVICES = [
   "Veterinary product supply and distribution",
-  "Animal health product support",
+  "Poultry, Pig, and livestock feed supply",
   "Poultry and livestock production support",
   "Technical product guidance and customer support",
-  "Supply chain solutions for farms and agro-dealers",
 ];
 const CUSTOMERS = [
   "Veterinary pharmacies",
@@ -50,37 +49,21 @@ export function AgrovetPage() {
     "Veterinary medicines, vaccines, animal nutrition and farm health products for poultry, cattle, goats, sheep and livestock farms in Rwanda.",
   );
   const { data: c = {} } = useCachedData(contentQuery);
-  const { data: animals = [] } = useCachedData(animalsQuery);
+  const heroIntro = c.agrovet_hero_intro || CONTENT_DEFAULTS.agrovet_hero_intro;
   const [searchParams] = useSearchParams();
   const category = searchParams.get("category") ?? undefined;
   const animal = searchParams.get("animal") ?? undefined;
-  const navigate = useNavigate();
   return (
     <>
       <PageHero variant="agro" eyebrow="Division" title="Agrovet" image={livestockImg}>
-        {c.agrovet_intro}
+        {heroIntro}
       </PageHero>
       <WaveDivider tone="rgba(38,88,60,0.09)" />
       <section className="container-site py-20 md:py-28">
         <SectionHeading eyebrow="Farm animals" title="Supporting livestock production">
-          Our Agrovet division focuses on farm animals and livestock.
+          Quality Veterinary Medicines, Vaccines and Animal Nutritions driving healthy productive
+          poultry and livestock farming at a scale
         </SectionHeading>
-        <div className="mt-8 flex-wrap gap-3">
-          {animals.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => {
-                const params = new URLSearchParams(searchParams);
-                params.set("animal", a.id);
-                navigate({ pathname: "/agrovet", search: params.toString(), hash: "catalogue" });
-              }}
-              className={`rounded-full border px-5 py-2 text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 ${animal === a.id ? "border-agro bg-agro text-primary-foreground shadow-md" : "border-border bg-card text-primary-deep hover:border-agro hover:bg-agro-soft"}`}
-            >
-              {a.name}
-            </button>
-          ))}
-        </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {AREAS.map(({ icon: I, t, d }, idx) => (
             <Reveal key={t} delay={idx * 90}>

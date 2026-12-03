@@ -30,6 +30,8 @@ export const CONTENT_DEFAULTS: Record<string, string> = {
     "F-Solutions Ltd is a Rwanda-based company specializing in the importation, and distribution of pharmaceutical equipments and agroveterinary products. We aim to improve access to quality human and agrovet health care products.",
   human_health_hero_intro:
     "Pharmaceuticals, Sexual and Reproductive Health Products, Medical Devices, Diagnostics and Healthcare Supplies for Hospitals, Pharmacies, Clinics, Laboratories and Governmental or Non-Governmental Healthcare Institutions across Rwanda",
+  agrovet_hero_intro:
+    "Veterinary Medicines, Vaccines and Animal Nutrition Supporting Livestock Production",
   contact_email: "info@fsolutions.rw",
   contact_location: "Kigali, Rwanda",
   contact_phone: "+250 727 553 317",

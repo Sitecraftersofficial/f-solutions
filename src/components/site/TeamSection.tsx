@@ -5,12 +5,16 @@ import dejenPortrait from "@/assets/team/Dejen-Weldu-Weldeyohannes.jpg";
 import kibruPortrait from "@/assets/team/Kibru-Bekele.jpg";
 import irizaPortrait from "@/assets/team/Iriza-Gladys.jpg";
 import nkwanziPortrait from "@/assets/team/Nkwanzi-Promise.jpg";
+import bendaPortrait from "@/assets/team/Benda-clement.jpeg";
+import abijiruPortrait from "@/assets/team/Abijiru-izabayo-lois.jpeg";
+import placidiePortrait from "@/assets/team/Umukunzi-placidie.jpeg";
 
 type TeamMember = {
   name: string;
   profession?: string;
   role: string;
   image?: string;
+  imagePosition?: string;
 };
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -35,8 +39,20 @@ const TEAM_MEMBERS: TeamMember[] = [
     image: irizaPortrait,
   },
   {
-    name: "Benda Clement",
-    role: "Pharmacist",
+    name: "Benda Clementine",
+    role: "Responsible Pharmacist",
+    image: bendaPortrait,
+  },
+  {
+    name: "Abijiru Izabayo Lois",
+    role: "Medical Representative — Sexual and Reproductive Health Products",
+    image: abijiruPortrait,
+  },
+  {
+    name: "Umukunzi Placidie",
+    role: "Agrovet",
+    image: placidiePortrait,
+    imagePosition: "center top",
   },
   {
     name: "Nkwanzi Promise",
@@ -77,12 +93,15 @@ export function TeamSection() {
               className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]"
             >
               <article className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-card transition-transform duration-300 hover:-translate-y-1">
-                <div className="relative aspect-4/3 overflow-hidden bg-white">
+                <div className="relative aspect-square overflow-hidden bg-white">
                   {member.image ? (
                     <img
                       src={member.image}
                       alt={`Portrait of ${member.name}`}
                       loading="lazy"
+                      style={
+                        member.imagePosition ? { objectPosition: member.imagePosition } : undefined
+                      }
                       className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (

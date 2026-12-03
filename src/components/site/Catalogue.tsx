@@ -35,7 +35,14 @@ export function Catalogue({
     () => [...new Set(products.map((p) => p.brand).filter(Boolean))].sort() as string[],
     [products],
   );
-  const list = filterProducts(products, { q, category, brand, animal });
+  const activeCategory =
+    division === "human_health"
+      ? (divCats.find((c) => c.id === category)?.id ??
+        divCats.find((c) => c.slug === "reproductive-health")?.id ??
+        divCats[0]?.id ??
+        "")
+      : category;
+  const list = filterProducts(products, { q, category: activeCategory, brand, animal });
 
   return (
     <div>
@@ -50,19 +57,43 @@ export function Catalogue({
             className="bg-background pl-9"
           />
         </div>
-        <select
-          aria-label="Filter by category"
-          className={selectCls}
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="">All categories</option>
-          {divCats.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
+        {division === "human_health" ? (
+          <div
+            className="flex flex-wrap gap-1 rounded-md bg-background p-1"
+            role="group"
+            aria-label="Choose product category"
+          >
+            {divCats.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={activeCategory === c.id}
+                onClick={() => setCategory(c.id)}
+                className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
+                  activeCategory === c.id
+                    ? "bg-primary text-primary-foreground"
+                    : "text-foreground hover:bg-accent"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <select
+            aria-label="Filter by category"
+            className={selectCls}
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="">All categories</option>
+            {divCats.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        )}
         {division === "agrovet" && (
           <select
             aria-label="Filter by animal"
