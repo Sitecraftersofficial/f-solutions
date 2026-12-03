@@ -22,18 +22,9 @@ const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
 // slug -> original ACON image URL
 const IMAGES = {
-  "on-call-express-family": "https://www.aconlabs.com/wp-content/uploads/2020/06/OCX-II-meter1.png",
-  "on-call-pro-bgms": "https://www.aconlabs.com/wp-content/uploads/2020/06/oncall-pro-meter.png",
-  "on-call-stealth":
-    "https://www.aconlabs.com/wp-content/uploads/2020/06/on-call-gentouch-e1593476074806.png",
-  "on-call-extra-family":
-    "https://www.aconlabs.com/wp-content/uploads/2020/06/OCXT-CR_mgdL_meter.png",
   "on-call-sure-family":
     "https://www.aconlabs.com/wp-content/uploads/2020/06/on-call-sure-meter.png",
   "on-call-gk-dual": "https://www.aconlabs.com/wp-content/uploads/2020/06/on-call-gk-dual.png",
-  "on-call-vivid": "https://www.aconlabs.com/wp-content/uploads/2020/09/OnCall-Vivid_Meter_RGB.png",
-  "on-call-gentouch":
-    "https://www.aconlabs.com/wp-content/uploads/2020/06/on-call-gentouch-e1593476074806.png",
   "on-call-multipro":
     "https://www.aconlabs.com/wp-content/uploads/2022/07/AconLabs_071822_Multipro.png",
 };
