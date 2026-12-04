@@ -153,7 +153,7 @@ Organize the Human Health catalogue into relevant categories, including:
 - ACR testing systems.
 - Laboratory diagnostic devices.
 - Other laboratory devices.
-- Cutto and Uric acid monitoring devices.
+- Ketone and Uric acid monitoring devices.
 - Diagnostic strips and accessories.
 - Other medical and healthcare consumables.
 

@@ -899,6 +899,13 @@ main > section.bg-primary-deep:last-child > div {
   overflow: hidden;
   line-height: 1;
 }
+@media (min-width: 768px) {
+  .marquee-band {
+    width: calc(100% - 4rem);
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+}
 .marquee-band__row {
   overflow: hidden;
   padding: 0.85rem 0;

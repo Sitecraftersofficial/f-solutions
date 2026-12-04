@@ -37,7 +37,7 @@ const AREAS = [
       "Blood glucose monitoring devices",
       "HbA1c, CRP and ACR testing systems",
       "Other laboratory devices",
-      "Cutto and Uric acid monitoring devices",
+      "Ketone and Uric acid monitoring devices",
       "Diagnostic strips, accessories and consumables",
     ],
   },
