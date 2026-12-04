@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Package, Inbox, Handshake, FileCheck2, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/browser";
 import { Button } from "@/components/ui/button";
+import { AdminViewToggle, type AdminViewMode } from "@/components/admin/AdminViewToggle";
 import { useCachedData } from "@/lib/query";
 export function DashboardPage() {
+  const [recentView, setRecentView] = useState<AdminViewMode>("cards");
   const { data, isPending, error } = useCachedData({
     key: "admin:dashboard",
     queryFn: async (signal) => {
@@ -71,18 +74,31 @@ export function DashboardPage() {
       <section className="mt-10">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-primary-deep">Recent enquiries</h2>
-          <Button asChild variant="ghost">
-            <Link to="/admin/enquiries">
-              View all <ArrowRight />
-            </Link>
-          </Button>
+          <div className="flex items-center gap-1">
+            <AdminViewToggle label="Recent enquiries" view={recentView} onChange={setRecentView} />
+            <Button asChild variant="ghost">
+              <Link to="/admin/enquiries">
+                View all <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
-        <div className="mt-4 divide-y divide-border">
+        <div
+          className={
+            recentView === "cards"
+              ? "mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+              : "mt-4 divide-y divide-border"
+          }
+        >
           {data?.recent.map((r) => (
             <Link
               key={r.id}
               to="/admin/enquiries"
-              className="flex flex-wrap items-center justify-between gap-3 py-4"
+              className={
+                recentView === "cards"
+                  ? "rounded-lg border border-border p-4 transition-colors hover:bg-muted/50"
+                  : "flex flex-wrap items-center justify-between gap-3 py-4"
+              }
             >
               <div>
                 <p className="font-semibold">{r.full_name}</p>
@@ -91,7 +107,15 @@ export function DashboardPage() {
                   {new Date(r.created_at).toLocaleDateString()}
                 </p>
               </div>
-              <span className="text-sm text-primary">{r.status.replace(/_/g, " ")}</span>
+              <span
+                className={
+                  recentView === "cards"
+                    ? "mt-2 inline-block text-sm text-primary"
+                    : "text-sm text-primary"
+                }
+              >
+                {r.status.replace(/_/g, " ")}
+              </span>
             </Link>
           ))}
           {!isPending && !data?.recent.length && (

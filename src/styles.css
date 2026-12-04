@@ -811,7 +811,10 @@ main > section.bg-primary-deep:last-child > div {
 .lux-cta p {
   color: oklch(0.96 0.012 88 / 0.78);
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
+  .split-hero__grid {
+    height: auto;
+  }
   .lux-hero {
     min-height: 40rem;
   }
@@ -1052,7 +1055,7 @@ main > section.bg-primary-deep:last-child > div {
   transition: transform 0.2s linear;
   white-space: nowrap;
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .gold-divider {
     gap: 0.65rem;
     padding: 2rem 0.75rem;
@@ -2045,7 +2048,7 @@ main > section.bg-primary-deep:last-child > div {
   color: oklch(0.94 0.012 88 / 0.82);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .quality-hero__rail {
     display: none;
   }

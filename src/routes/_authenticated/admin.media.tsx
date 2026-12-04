@@ -9,12 +9,14 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { resolveProductImageUrl } from "@/lib/assets";
 import type { Tables } from "@/integrations/supabase/types";
+import { AdminViewToggle, type AdminViewMode } from "@/components/admin/AdminViewToggle";
 
 export function MediaAdminPage() {
   useSeo("Media Library", "F-Solutions Ltd administrator image and document library.");
   const cache = useDataCache();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<AdminViewMode>("cards");
   const [remove, setRemove] = useState<Tables<"media"> | null>(null);
   const {
     data: rows = [],
@@ -32,14 +34,53 @@ export function MediaAdminPage() {
       return r.data;
     },
   });
+  function mediaActions(r: Tables<"media">) {
+    return (
+      <div className="flex gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          title="Copy file address"
+          aria-label={`Copy address for ${r.name}`}
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(r.url);
+              toast.success("File address copied");
+            } catch {
+              toast.error("Could not copy address");
+            }
+          }}
+        >
+          <Copy />
+        </Button>
+        <Button asChild variant="outline" size="icon" title="Open file">
+          <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${r.name}`}>
+            <ExternalLink />
+          </a>
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          title="Delete file"
+          aria-label={`Delete ${r.name}`}
+          onClick={() => setRemove(r)}
+        >
+          <Trash2 className="text-destructive" />
+        </Button>
+      </div>
+    );
+  }
   return (
     <section>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold text-primary-deep">Media Library</h1>
-        <Button disabled={busy} onClick={() => input.current?.click()}>
-          <Upload />
-          {busy ? "Uploading…" : "Upload files"}
-        </Button>
+        <div className="flex items-center gap-2">
+          <AdminViewToggle label="Media library" view={view} onChange={setView} />
+          <Button disabled={busy} onClick={() => input.current?.click()}>
+            <Upload />
+            {busy ? "Uploading…" : "Upload files"}
+          </Button>
+        </div>
         <input
           ref={input}
           className="sr-only"
@@ -74,11 +115,11 @@ export function MediaAdminPage() {
       )}
       {isPending ? (
         <p className="mt-6">Loading…</p>
-      ) : (
+      ) : view === "cards" ? (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((r) => (
             <article key={r.id} className="overflow-hidden rounded-lg border border-border">
-              <div className="flex aspect-[4/3] items-center justify-center bg-muted">
+              <div className="flex aspect-4/3 items-center justify-center bg-muted">
                 {/\.(png|jpe?g|webp|gif|avif)$/i.test(r.path) ? (
                   <img
                     src={resolveProductImageUrl(r.url)}
@@ -93,45 +134,33 @@ export function MediaAdminPage() {
                 <p className="truncate font-semibold" title={r.name}>
                   {r.name}
                 </p>
-                <div className="mt-3 flex gap-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    title="Copy file address"
-                    aria-label={`Copy address for ${r.name}`}
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(r.url);
-                        toast.success("File address copied");
-                      } catch {
-                        toast.error("Could not copy address");
-                      }
-                    }}
-                  >
-                    <Copy />
-                  </Button>
-                  <Button asChild variant="outline" size="icon" title="Open file">
-                    <a
-                      href={r.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${r.name}`}
-                    >
-                      <ExternalLink />
-                    </a>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    title="Delete file"
-                    aria-label={`Delete ${r.name}`}
-                    onClick={() => setRemove(r)}
-                  >
-                    <Trash2 className="text-destructive" />
-                  </Button>
-                </div>
+                <div className="mt-3">{mediaActions(r)}</div>
               </div>
             </article>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-6 divide-y divide-border">
+          {rows.map((r) => (
+            <div key={r.id} className="flex items-center justify-between gap-4 py-3">
+              <div className="flex min-w-0 items-center gap-3">
+                {/\.(png|jpe?g|webp|gif|avif)$/i.test(r.path) ? (
+                  <img
+                    src={resolveProductImageUrl(r.url)}
+                    alt=""
+                    className="size-12 rounded-md bg-muted object-cover"
+                  />
+                ) : (
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-md bg-muted text-xs">
+                    File
+                  </div>
+                )}
+                <p className="truncate font-semibold" title={r.name}>
+                  {r.name}
+                </p>
+              </div>
+              {mediaActions(r)}
+            </div>
           ))}
         </div>
       )}

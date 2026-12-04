@@ -14,5 +14,6 @@ export const supabase = createClient<Database>(supabaseUrl, supabasePublishableK
   auth: {
     persistSession: true,
     autoRefreshToken: true,
+    storage: window.sessionStorage,
   },
 });

@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { AdminViewToggle, type AdminViewMode } from "@/components/admin/AdminViewToggle";
 
 export function EnquiriesAdminPage() {
   useSeo("Manage Enquiries", "Private customer enquiries for F-Solutions Ltd administrators.");
@@ -32,6 +33,7 @@ export function EnquiriesAdminPage() {
     },
   });
   const [q, setQ] = useState("");
+  const [view, setView] = useState<AdminViewMode>("cards");
   const [division, setDivision] = useState("");
   const [status, setStatus] = useState("");
   const [editing, setEditing] = useState<Enquiry | null>(null);
@@ -48,36 +50,39 @@ export function EnquiriesAdminPage() {
   return (
     <section>
       <h1 className="text-3xl font-bold text-primary-deep">Enquiries</h1>
-      <div className="my-6 flex flex-wrap gap-3">
-        <Input
-          className="max-w-md"
-          aria-label="Search enquiries"
-          placeholder="Search enquiries…"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
-        <select
-          aria-label="Filter enquiries by division"
-          className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-          value={division}
-          onChange={(e) => setDivision(e.target.value)}
-        >
-          <option value="">All divisions</option>
-          <option value="general">General</option>
-          <option value="human_health">Human Health</option>
-          <option value="agrovet">Agrovet</option>
-        </select>
-        <select
-          aria-label="Filter enquiries by status"
-          className="h-9 rounded-md border border-input bg-background px-3 text-sm"
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
-        >
-          <option value="">All statuses</option>
-          <option value="pending">Pending</option>
-          <option value="in_progress">In progress</option>
-          <option value="resolved">Resolved</option>
-        </select>
+      <div className="my-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-3">
+          <Input
+            className="max-w-md"
+            aria-label="Search enquiries"
+            placeholder="Search enquiries…"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          <select
+            aria-label="Filter enquiries by division"
+            className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+            value={division}
+            onChange={(e) => setDivision(e.target.value)}
+          >
+            <option value="">All divisions</option>
+            <option value="general">General</option>
+            <option value="human_health">Human Health</option>
+            <option value="agrovet">Agrovet</option>
+          </select>
+          <select
+            aria-label="Filter enquiries by status"
+            className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <AdminViewToggle label="Enquiries" view={view} onChange={setView} />
       </div>
       {error && (
         <p role="alert" className="text-destructive">
@@ -87,64 +92,113 @@ export function EnquiriesAdminPage() {
       {isPending ? (
         <p>Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-muted">
-              <tr>
-                <th className="p-3">Customer</th>
-                <th className="p-3">Product / division</th>
-                <th className="p-3">Status</th>
-                <th className="p-3">Date</th>
-                <th className="p-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
+        <>
+          {view === "cards" ? (
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {list.map((r) => (
-                <tr key={r.id} className="border-b border-border">
-                  <td className="p-3">
-                    <p className="font-semibold">{r.full_name}</p>
-                    <p className="text-muted-foreground">{r.email}</p>
-                  </td>
-                  <td className="p-3">
-                    {r.product_name || "General enquiry"}
+                <article key={r.id} className="rounded-lg border border-border p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 className="wrap-break-word font-semibold">{r.full_name}</h2>
+                      <p className="break-all text-sm text-muted-foreground">{r.email}</p>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-secondary px-2 py-1 text-xs capitalize text-secondary-foreground">
+                      {r.status.replace(/_/g, " ")}
+                    </span>
+                  </div>
+                  <div className="mt-4 text-sm">
+                    <p className="font-medium">{r.product_name || "General enquiry"}</p>
                     <p className="text-muted-foreground">
                       {DIVISION_LABEL[r.division ?? "general"]}
                     </p>
-                  </td>
-                  <td className="p-3">{r.status.replace(/_/g, " ")}</td>
-                  <td className="p-3 whitespace-nowrap">
-                    {new Date(r.created_at).toLocaleDateString()}
-                  </td>
-                  <td className="p-3">
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`View enquiry from ${r.full_name}`}
-                        title="View enquiry"
-                        onClick={() => setEditing(r)}
-                      >
-                        <Eye />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`Delete enquiry from ${r.full_name}`}
-                        title="Delete enquiry"
-                        onClick={() => setRemove(r)}
-                      >
-                        <Trash2 className="text-destructive" />
-                      </Button>
-                    </div>
-                  </td>
-                </tr>
+                    <time className="mt-2 block text-muted-foreground">
+                      {new Date(r.created_at).toLocaleDateString()}
+                    </time>
+                  </div>
+                  <div className="mt-3 flex justify-end gap-2">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`View enquiry from ${r.full_name}`}
+                      title="View enquiry"
+                      onClick={() => setEditing(r)}
+                    >
+                      <Eye />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Delete enquiry from ${r.full_name}`}
+                      title="Delete enquiry"
+                      onClick={() => setRemove(r)}
+                    >
+                      <Trash2 className="text-destructive" />
+                    </Button>
+                  </div>
+                </article>
               ))}
-            </tbody>
-          </table>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-border bg-muted">
+                  <tr>
+                    <th className="p-3">Customer</th>
+                    <th className="p-3">Product / division</th>
+                    <th className="p-3">Status</th>
+                    <th className="p-3">Date</th>
+                    <th className="p-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {list.map((r) => (
+                    <tr key={r.id} className="border-b border-border">
+                      <td className="p-3">
+                        <p className="font-semibold">{r.full_name}</p>
+                        <p className="text-muted-foreground">{r.email}</p>
+                      </td>
+                      <td className="p-3">
+                        {r.product_name || "General enquiry"}
+                        <p className="text-muted-foreground">
+                          {DIVISION_LABEL[r.division ?? "general"]}
+                        </p>
+                      </td>
+                      <td className="p-3">{r.status.replace(/_/g, " ")}</td>
+                      <td className="p-3 whitespace-nowrap">
+                        {new Date(r.created_at).toLocaleDateString()}
+                      </td>
+                      <td className="p-3">
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`View enquiry from ${r.full_name}`}
+                            title="View enquiry"
+                            onClick={() => setEditing(r)}
+                          >
+                            <Eye />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`Delete enquiry from ${r.full_name}`}
+                            title="Delete enquiry"
+                            onClick={() => setRemove(r)}
+                          >
+                            <Trash2 className="text-destructive" />
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {!list.length && (
             <p className="py-10 text-center text-muted-foreground">No enquiries match.</p>
           )}
-        </div>
+        </>
       )}
       <Dialog
         open={Boolean(editing)}
@@ -168,7 +222,7 @@ export function EnquiriesAdminPage() {
                 ].map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-muted-foreground">{label}</dt>
-                    <dd className="break-words font-medium">{value || "—"}</dd>
+                    <dd className="wrap-break-word font-medium">{value || "—"}</dd>
                   </div>
                 ))}
               </dl>

@@ -47,7 +47,7 @@ export function SiteHeader() {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-80">
+            <SheetContent side="right" className="w-[90vw] max-w-80">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <Logo className="mb-6 h-16" variant="header" />
               <nav className="flex flex-col gap-1" aria-label="Mobile">

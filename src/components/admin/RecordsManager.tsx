@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/browser";
 import type { TablesInsert } from "@/integrations/supabase/types";
 import { adminModules, safeWebUrl, type ManagedTable } from "@/lib/admin-config";
+import { resolveProductImageUrl } from "@/lib/assets";
 import { animalsQuery, categoriesQuery, slugify, DIVISION_LABEL } from "@/lib/data";
 import { logAction } from "@/lib/admin";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { AssetInput } from "./AssetInput";
+import { AdminViewToggle, type AdminViewMode } from "./AdminViewToggle";
 import { useCachedData, useDataCache } from "@/lib/query";
 
 type Row = Record<string, string | number | boolean | null>;
@@ -88,8 +90,14 @@ export function RecordsManager({ table }: { table: ManagedTable }) {
   const [editing, setEditing] = useState<Row | null>(null);
   const [selectedAnimals, setSelectedAnimals] = useState<string[]>([]);
   const [q, setQ] = useState("");
+  const [view, setView] = useState<AdminViewMode>("cards");
   const [busy, setBusy] = useState(false);
   const [remove, setRemove] = useState<Row | null>(null);
+  const filteredRows = rows.filter((r) =>
+    String(r.name ?? r.title)
+      .toLowerCase()
+      .includes(q.toLowerCase()),
+  );
   function change(key: string, value: string | number | boolean) {
     setEditing((r) =>
       r
@@ -183,13 +191,16 @@ export function RecordsManager({ table }: { table: ManagedTable }) {
               : table.replace(/s$/, "")}
         </Button>
       </div>
-      <Input
-        aria-label={`Search ${config.title}`}
-        placeholder="Search…"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        className="my-6 max-w-md"
-      />
+      <div className="my-6 flex flex-wrap items-center justify-between gap-3">
+        <Input
+          aria-label={`Search ${config.title}`}
+          placeholder="Search…"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          className="max-w-md"
+        />
+        <AdminViewToggle label={config.title} view={view} onChange={setView} />
+      </div>
       {error && (
         <p role="alert" className="text-destructive">
           Could not load records. Please refresh.
@@ -198,67 +209,123 @@ export function RecordsManager({ table }: { table: ManagedTable }) {
       {isPending ? (
         <p>Loading…</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-muted">
-              <tr>
-                <th className="p-3">Name</th>
-                <th className="p-3">Division / status</th>
-                <th className="p-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows
-                .filter((r) =>
-                  String(r.name ?? r.title)
-                    .toLowerCase()
-                    .includes(q.toLowerCase()),
-                )
-                .map((r) => (
-                  <tr key={String(r.id)} className="border-b border-border">
-                    <td className="p-3 font-semibold">{String(r.name ?? r.title)}</td>
-                    <td className="p-3 text-muted-foreground">
-                      {r.division ? DIVISION_LABEL[String(r.division)] : ""}
-                      {"published" in r
-                        ? r.published
-                          ? " · Published"
-                          : " · Draft"
-                        : "visible" in r
-                          ? r.visible
-                            ? "Visible"
-                            : "Hidden"
-                          : ""}
-                    </td>
-                    <td className="p-3">
-                      <div className="flex justify-end gap-2">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Edit ${r.name ?? r.title}`}
-                          title="Edit"
-                          onClick={() => edit(r)}
-                        >
-                          <Pencil />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Delete ${r.name ?? r.title}`}
-                          title="Delete"
-                          onClick={() => setRemove(r)}
-                        >
-                          <Trash2 className="text-destructive" />
-                        </Button>
-                      </div>
-                    </td>
+        <>
+          {view === "cards" ? (
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {filteredRows.map((r) => (
+                <article
+                  key={String(r.id)}
+                  className="overflow-hidden rounded-lg border border-border"
+                >
+                  {table === "products" && typeof r.image_url === "string" && r.image_url && (
+                    <div className="flex aspect-video items-center justify-center bg-muted">
+                      <img
+                        src={resolveProductImageUrl(r.image_url)}
+                        alt={String(r.name ?? "Product")}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <div className="flex items-start justify-between gap-3 p-4">
+                    <div className="min-w-0">
+                      <h2 className="wrap-break-word font-semibold">{String(r.name ?? r.title)}</h2>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {r.division ? DIVISION_LABEL[String(r.division)] : ""}
+                        {"published" in r
+                          ? r.published
+                            ? " · Published"
+                            : " · Draft"
+                          : "visible" in r
+                            ? r.visible
+                              ? "Visible"
+                              : "Hidden"
+                            : ""}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Edit ${r.name ?? r.title}`}
+                        title="Edit"
+                        onClick={() => edit(r)}
+                      >
+                        <Pencil />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Delete ${r.name ?? r.title}`}
+                        title="Delete"
+                        onClick={() => setRemove(r)}
+                      >
+                        <Trash2 className="text-destructive" />
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-border bg-muted">
+                  <tr>
+                    <th className="p-3">Name</th>
+                    <th className="p-3">Division / status</th>
+                    <th className="p-3 text-right">Actions</th>
                   </tr>
-                ))}
-            </tbody>
-          </table>
-          {!rows.length && (
-            <p className="py-12 text-center text-muted-foreground">No records yet.</p>
+                </thead>
+                <tbody>
+                  {filteredRows.map((r) => (
+                    <tr key={String(r.id)} className="border-b border-border">
+                      <td className="p-3 font-semibold">{String(r.name ?? r.title)}</td>
+                      <td className="p-3 text-muted-foreground">
+                        {r.division ? DIVISION_LABEL[String(r.division)] : ""}
+                        {"published" in r
+                          ? r.published
+                            ? " · Published"
+                            : " · Draft"
+                          : "visible" in r
+                            ? r.visible
+                              ? "Visible"
+                              : "Hidden"
+                            : ""}
+                      </td>
+                      <td className="p-3">
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`Edit ${r.name ?? r.title}`}
+                            title="Edit"
+                            onClick={() => edit(r)}
+                          >
+                            <Pencil />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label={`Delete ${r.name ?? r.title}`}
+                            title="Delete"
+                            onClick={() => setRemove(r)}
+                          >
+                            <Trash2 className="text-destructive" />
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
-        </div>
+          {!filteredRows.length && (
+            <p className="py-12 text-center text-muted-foreground">
+              {rows.length ? "No records match." : "No records yet."}
+            </p>
+          )}
+        </>
       )}
       <Dialog
         open={Boolean(editing)}
